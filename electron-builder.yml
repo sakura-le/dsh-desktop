@@ -1,0 +1,51 @@
+appId: com.dsh.desktop
+productName: DSH Desktop
+copyright: Copyright © 2026 DSH Desktop Contributors
+directories:
+  buildResources: resources
+  output: release
+files:
+  - out/**/*
+  - resources/**/*
+  - package.json
+asar: true
+npmRebuild: false
+
+# ---------------------------------------------------------------------------
+# Auto-update feed. electron-builder writes app-update.yml from this block at
+# build time; electron-updater reads it at runtime. Replace the placeholders
+# with your real GitHub owner/repo (or switch to a `generic` provider with a
+# `url` for a self-hosted static server).
+# ---------------------------------------------------------------------------
+publish:
+  provider: github
+  owner: your-github-user
+  repo: dsh-desktop
+
+win:
+  target:
+    - nsis
+  icon: resources/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+
+mac:
+  target:
+    - dmg
+    - zip
+  icon: resources/icon.icns
+  category: public.app-category.developer-tools
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  # Enable notarization in CI with:
+  #   notarize: true
+  # and secrets APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID.
+
+linux:
+  target:
+    - AppImage
+  icon: resources/icon.png
+  category: Development
